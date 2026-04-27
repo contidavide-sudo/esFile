@@ -1,4 +1,6 @@
-﻿namespace esFile
+﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace esFile
 {
     internal class Program
     {
@@ -6,7 +8,7 @@
         {
             //Es1 
 
-            string cartella = "Configurazione", riga1, riga2, riga3, dataOra = DateTime.Now.ToString("dd/MM/yyyy|HH:mm:ss"); 
+            string cartella = "Configurazione", riga1, riga2, riga3, dataOra = DateTime.Now.ToString("dd/MM/yyyy|HH:mm:ss");
             string percorsoFile = Path.Combine(cartella, "impostazioni.log");
 
             if (!Directory.Exists(cartella))
@@ -47,14 +49,16 @@
             {
                 string riga = sr.ReadLine();
 
-                while (riga != null )
+                while (riga != null)
                 {
                     rigaTot = rigaTot + riga;
-                    riga = sr.ReadLine();                    
+                    riga = sr.ReadLine();
                 }
             }
 
             Console.Write("Procedura completata: log generato correttamente " + rigaTot.Length);
+
+            Console.WriteLine();
 
             //Es2
 
@@ -69,19 +73,109 @@
 
                 scelta = Convert.ToInt32(Console.ReadLine());
 
-                if( scelta == 1)
+                if (scelta == 1)
                 {
                     using (StreamWriter sw = new StreamWriter("Prezzi.dat"))
                     {
+                        for (int i = 0; i < prezzi.Length; i++)
+                        {
+                            sw.WriteLine(prezzi[i]);
+                        }
                     }
                 }
                 else
                 {
                     using (StreamWriter sw = new StreamWriter("Prezzi.dat", true))
                     {
+                        for (int i = 0; i < prezzi.Length; i++)
+                        {
+                            sw.WriteLine(prezzi[i]);
+                        }
                     }
                 }
             }
+            else
+            {
+                using (StreamWriter sw = new StreamWriter("Prezzi.dat"))
+                {
+                    for (int i = 0; i < prezzi.Length; i++)
+                    {
+                        sw.WriteLine(prezzi[i]);
+                    }
+                }
+            }
+
+            //Es3
+
+            List<int> num = new List<int>();
+
+            string[] arrayTemporaneo = File.ReadAllLines("numeri.txt");
+
+            int somma = 0;
+            float media;
+
+            for (int i = 0; i < arrayTemporaneo.Length; i++)
+            {
+                if (Convert.ToInt32(arrayTemporaneo[i]) % 2 == 0)
+                {
+                    num.Add(Convert.ToInt32(arrayTemporaneo[i]));
+                }
+            }
+
+            for (int i = 0; i < arrayTemporaneo.Length; i++)
+            {
+                somma = somma + Convert.ToInt32(arrayTemporaneo[i]);
+            }
+
+            media = somma / arrayTemporaneo.Length;
+
+            foreach (int i in num)
+            {
+                Console.Write("[" + i + "]");
+            }
+
+            Console.WriteLine();
+
+            Console.Write("Media: " + media);
+
+            //Es4
+
+            using (StreamWriter sw = new StreamWriter("log.txt", true))
+            {
+                sw.WriteLine("Sessione utente avviata: " + dataOra);
+            }
+
+            //Es5
+
+            using (StreamReader sr = new StreamReader("log_sistema.txt"))
+            {
+                string riga = sr.ReadLine();
+
+                if (riga.Contains("CRITICAL") == true)
+                {
+                    using (StreamWriter sw = new StreamWriter("allert.txt", true))
+                    {
+                        sw.WriteLine(riga);
+                    }
+                }
+
+                while (riga != null)
+                {
+                    riga = sr.ReadLine();
+
+                    if (riga.Contains("CRITICAL") == true)
+                    {
+                        using (StreamWriter sw = new StreamWriter("allert", true))
+                        {
+                            sw.WriteLine(riga);
+                        }
+                    }
+                } 
+            }
+
+            //Es6
+
+            string nomi = {"Alice", "Francesco", "ni"}
         }
     }
 }
